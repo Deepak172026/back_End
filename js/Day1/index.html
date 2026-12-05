@@ -64,7 +64,23 @@
 //  }
 //  checkFunction(10)
 
+// Build a Counter Using Closure
 
+const otFunction = () =>{
+    let count = 10;
+    const inFunction = () =>{
+        count++
+        console.log(count);
+        
+    }
+
+    return inFunction
+}
+let result = otFunction()
+
+result()
+result()
+result()
 
 
 </script>
