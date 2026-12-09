@@ -10,6 +10,47 @@
 // }
 // one(two())
 
+// const first = (a) =>{
+   
+//     const second = () =>{
+//         a++;
+//         console.log(a);
+        
+//     }
+//     return second
+    
+    
+// }
+
+// let data =  first(0)
+// data()
+// data()
+// data()
+
+// const ticketBooking = new Promise((resolve, reject) =>{
+//     console.log("loading...");
+    
+//     let  booking = false;
+//     if(booking){
+//         setTimeout(()=>{
+//               resolve(`booking succesfull`)
+//         },3000)
+//     }else{
+//         setTimeout(()=>{
+//               reject("booking unsuccessfull")
+//         },3000)
+       
+//     }
+// })
+
+// ticketBooking.then((datas)=>{
+//     console.log(datas);
+// }).catch((error)=>{
+//     console.log(error);
+    
+// })
+
+
 
 
 // const promise1 = new Promise((resolve, reject) =>{
@@ -46,6 +87,30 @@
     
 // }
 // wait()
+
+
+// const getProduct = async () =>{
+//     try{
+
+//           let wait =  await fetch("https://dummyjson.com/products");
+
+//           let data = await wait.json()
+//           console.log(data);
+          
+//     }
+//     catch(error){
+//     console.log(error);
+    
+// }
+// finally{
+//     console.log("succesfully completed");
+    
+// }
+
+// } 
+
+
+// getProduct()
 
 
 
