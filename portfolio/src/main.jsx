@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, MemoryRouter, Routes, Route, Link, useParams, useSearchParams } from 'react-router-dom'
 import { tasks, label, taskUrl } from './data'
 import { appFor, filesFor, javascriptPreview, commentedExamples } from './files'
+import WorkspaceArt from './WorkspaceArt'
 import './style.css'
 
 function Icon({ name, size = 20, className = '' }) {
@@ -37,30 +38,10 @@ function Header({ category = 'all' }) {
   </header>
 }
 
-function HeroArt() {
-  return <div className="hero-art" aria-hidden="true">
-    <div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/>
-    <span className="art-spark spark-one"><Icon name="spark" size={23}/></span>
-    <span className="art-spark spark-two">✦</span>
-    <div className="editor-window">
-      <div className="editor-bar"><i/><i/><i/><span>portfolio.jsx</span></div>
-      <div className="editor-body">
-        <div><b>01</b><span className="syntax-purple">const</span> portfolio = {'{'}</div>
-        <div><b>02</b><em>  skills</em>: [<span className="syntax-green">'JavaScript'</span>,</div>
-        <div><b>03</b>          <span className="syntax-green">'React'</span>],</div>
-        <div><b>04</b><em>  passion</em>: <span className="syntax-green">'building'</span></div>
-        <div><b>05</b>{'}'};</div>
-      </div>
-    </div>
-    <span className="art-tag tag-js">JS</span>
-    <span className="art-tag tag-react"><Icon name="react" size={25}/></span>
-  </div>
-}
-
 function Hero() {
   return <section className="hero">
     <div className="hero-copy">
-      <div className="eyebrow"><Icon name="spark" size={15}/> DEVELOPER PORTFOLIO</div>
+      <div className="eyebrow"><Icon name="layers" size={15}/> DEEPAK’S WORKSPACE</div>
       <h1>Daily coding <span>portfolio.</span></h1>
       <p>Hi, I’m Deepak. Explore my JavaScript and React practice, one day at a time. View the code and try each task’s output.</p>
       <div className="hero-stats">
@@ -68,7 +49,7 @@ function Hero() {
         <span><strong>2</strong> technologies</span>
       </div>
     </div>
-    <HeroArt/>
+    <WorkspaceArt/>
   </section>
 }
 
@@ -106,7 +87,7 @@ function Home() {
       <section className="work-section" aria-labelledby="work-heading">
         <div className="section-heading">
           <div><div className="eyebrow"><Icon name="layers" size={15}/> TASK LIBRARY</div>
-            <h2 id="work-heading">Explore the work</h2>
+            <h2 id="work-heading">Workspace tasks</h2>
             <p>Select a day to view its source code and output.</p>
           </div>
           <label className="search-box"><Icon name="search" size={19}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search tasks..." aria-label="Search tasks"/></label>
