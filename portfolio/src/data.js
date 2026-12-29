@@ -15,6 +15,7 @@ const react = [
   [9, 'Student form', 'Manage student details in a controlled form.', ['Forms', 'CRUD']],
   [10, 'CRUD operations', 'Create, edit and delete user records in memory.', ['CRUD', 'Forms']],
   [11, 'Registration & login', 'Explore a local registration and dashboard flow.', ['Routing', 'Local storage']],
+  [12, 'Effect hooks', 'Explore effects, dependency arrays, timers and cleanup.', ['useEffect', 'Timers', 'Cleanup']],
 ]
 export const tasks = [
   ...javascript.map(([day, title, description, tags]) => ({ day, title, description, tags, type: 'javascript' })),

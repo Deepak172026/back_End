@@ -1,6 +1,18 @@
 const jsFiles = import.meta.glob('../../js/Day*/index.html', { query: '?raw', import: 'default', eager: true })
 const reactFiles = import.meta.glob('../../react/Day*/**/src/**/*.{jsx,js}', { query: '?raw', import: 'default', eager: true })
 export const apps = import.meta.glob('../../react/Day*/**/src/App.jsx')
+const effectFiles = import.meta.glob('../../react/Day12/useeffect/src/Components/{ProcessEffect,Task2,Task3,Task4}.jsx')
+
+export const effectExamples = [
+  ['Task4', 'Timeout cleanup'],
+  ['ProcessEffect', 'Counter with dependencies'],
+  ['Task2', 'Effect on each render'],
+  ['Task3', 'Interval cleanup'],
+].map(([name, label]) => ({
+  name,
+  label,
+  load: Object.entries(effectFiles).find(([path]) => path.endsWith('/' + name + '.jsx'))?.[1],
+}))
 
 function dayFromPath(path) {
   return Number(path.match(/\/Day(\d+)\//)?.[1])
@@ -44,19 +56,45 @@ export function javascriptPreview(source) {
     const lines = [];
     function render() {
       const out = document.getElementById('output');
-      if (out) out.textContent = lines.length ? lines.join('\\n') : 'No console output. The examples in this file are commented out.';
+      if (!out) return;
+      out.replaceChildren();
+      if (!lines.length) {
+        out.textContent = 'No console messages yet.';
+        return;
+      }
+      for (const line of lines) {
+        const row = document.createElement('div');
+        row.className = 'console-line ' + line.level;
+        row.textContent = line.text;
+        out.appendChild(row);
+      }
     }
     function format(value) {
-      if (typeof value === 'object') { try { return JSON.stringify(value); } catch {} }
-      return String(value);
+      if (value instanceof Error) return value.stack || value.message;
+      if (typeof value === 'object' && value !== null) { try { return JSON.stringify(value); } catch {} }
+      try { return String(value); } catch { return '[unavailable]'; }
     }
-    console.log = (...args) => { lines.push(args.map(format).join(' ')); render(); };
-    window.addEventListener('error', e => { lines.push('Error: ' + e.message); render(); });
+    const push = (level, args) => {
+      const prefix = level === 'error' ? '[error] ' : level === 'warn' ? '[warn] ' : level === 'rejection' ? '[unhandled rejection] ' : '';
+      lines.push({ level, text: prefix + args.map(format).join(' ') });
+      render();
+    };
+    console.log = (...args) => push('', args);
+    console.info = (...args) => push('', args);
+    console.warn = (...args) => push('warn', args);
+    console.error = (...args) => push('error', args);
+    window.addEventListener('error', e => {
+      const message = e.error || e.message || 'An error occurred while loading a resource.';
+      push('error', [message]);
+    }, true);
+    window.addEventListener('unhandledrejection', e => push('rejection', [e.reason]));
     document.addEventListener('DOMContentLoaded', render);
   </script>`
   return `<!doctype html><html><head><meta charset="utf-8"><style>
-    body{margin:0;padding:24px;background:#faf8ff;color:#2E1F47;font:14px system-ui}
-    small{color:#6B617D;letter-spacing:.12em;font-weight:700}
-    pre{padding:20px;background:white;border:1px solid #DDD6FE;border-radius:12px;line-height:1.8;white-space:pre-wrap}
-  </style></head><body><small>CONSOLE OUTPUT</small><pre id="output"></pre>${capture}${source}</body></html>`
+    body{margin:0;padding:24px;background:#FAF3E8;color:#241D17;font:14px Inter,system-ui,sans-serif}
+    small{color:#7C52B8;letter-spacing:.12em;font-weight:700}
+    #output{margin-top:12px;padding:20px;background:#FFFDF8;border:1px solid #E2D5C1;border-radius:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,Consolas,monospace}
+    .console-line.error,.console-line.rejection{color:#A12639}
+    .console-line.warn{color:#805500}
+  </style></head><body><small>CONSOLE OUTPUT</small><div id="output" role="log" aria-live="polite"></div>${capture}${source}</body></html>`
 }
